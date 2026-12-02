@@ -1,0 +1,3179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="docTitle">مخبر الستاتيك — مختبر هندسي تفاعلي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Cairo', 'Inter', Arial, sans-serif;
+background:#0b0912;
+color:#f5f1ff
+}
+
+:root{
+--p:#8b5cf6;
+--p2:#a78bfa;
+--bg:#0b0912;
+--card:#15111f;
+--line:#2b2340;
+--muted:#aaa1bd
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(11,9,18,.86);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line)
+}
+
+.nav{
+max-width:1180px;
+margin:auto;
+padding:15px 20px;
+display:flex;
+align-items:center;
+justify-style:space-between;
+gap:15px
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:11px;
+font-weight:800
+}
+
+.logoMark{
+width:42px;
+height:42px;
+border-radius:13px;
+background:linear-gradient(135deg,#7c3aed,#c084fc);
+display:grid;
+place-items:center;
+font-size:21px;
+box-shadow:0 0 30px #7c3aed55
+}
+
+nav{
+display:flex;
+gap:7px;
+flex-wrap:wrap
+}
+
+.navbtn,.guideBtn,.langBtn{
+border:1px solid transparent;
+background:transparent;
+color:#cfc7dd;
+padding:9px 13px;
+border-radius:10px;
+font-family:inherit;
+cursor:pointer
+}
+
+.navbtn.active,
+.navbtn:hover,
+.guideBtn:hover,
+.langBtn:hover{
+background:#211832;
+color:white;
+border-color:#3c2a5b
+}
+
+.guideBtn{
+border-color:#49366a;
+color:#ddd0f7
+}
+
+.langBtn{
+border-color:#7c3aed;
+color:#c084fc;
+font-weight:700;
+background:#1a1426;
+display:inline-flex;
+align-items:center;
+gap:5px;
+}
+
+main{
+max-width:1180px;
+margin:auto;
+padding:40px 20px 80px
+}
+
+.hero{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:25px;
+align-items:center;
+min-height:490px
+}
+
+.badge{
+display:inline-flex;
+gap:7px;
+align-items:center;
+padding:7px 11px;
+border:1px solid #49366a;
+background:#1a1426;
+border-radius:999px;
+color:#cbb7f5;
+font-size:13px
+}
+
+h1{
+font-size:clamp(36px,5vw,67px);
+line-height:1.12;
+margin:18px 0 15px;
+letter-spacing:-2px
+}
+
+.grad{
+background:linear-gradient(90deg,#fff,#b794ff);
+-webkit-background-clip:text;
+color:transparent
+}
+
+.lead{
+font-size:18px;
+line-height:2;
+color:#bdb4cb;
+max-width:680px
+}
+
+.heroBtns{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:25px
+}
+
+.primary,.secondary{
+font-family:inherit;
+cursor:pointer;
+padding:13px 20px;
+border-radius:13px;
+font-weight:700
+}
+
+.primary{
+border:0;
+background:linear-gradient(135deg,#7c3aed,#a855f7);
+color:white;
+box-shadow:0 12px 35px #7c3aed3d
+}
+
+.secondary{
+border:1px solid #49366a;
+background:#171221;
+color:#eee
+}
+
+.visual{
+height:370px;
+border:1px solid var(--line);
+border-radius:25px;
+background:radial-gradient(circle at 50% 45%,#2a1848 0,#15111f 45%,#0f0c16 100%);
+position:relative;
+overflow:hidden;
+box-shadow:inset 0 0 60px #0008
+}
+
+.grid{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:34px 34px
+}
+
+.axisX,.axisY{
+position:absolute;
+background:#6d5b83
+}
+
+.axisX{
+width:76%;
+height:2px;
+left:12%;
+top:52%
+}
+
+.axisY{
+height:72%;
+width:2px;
+left:50%;
+top:14%
+}
+
+.arrow{
+position:absolute;
+color:#c084fc;
+font-size:70px;
+left:54%;
+top:25%;
+transform:rotate(-35deg);
+text-shadow:0 0 25px #a855f766
+}
+
+html[dir="ltr"] .arrow{
+left:auto;
+right:54%;
+transform:scaleX(-1) rotate(-35deg);
+}
+
+.force{
+position:absolute;
+left:53%;
+top:29%;
+width:150px;
+height:3px;
+background:#c084fc;
+transform:rotate(-35deg);
+transform-origin:left;
+box-shadow:0 0 18px #a855f7
+}
+
+html[dir="ltr"] .force{
+left:auto;
+right:53%;
+transform-origin:right;
+transform:rotate(35deg);
+}
+
+.force:after{
+content:"";
+position:absolute;
+left:0;
+top:-6px;
+border-right:14px solid #c084fc;
+border-top:7px solid transparent;
+border-bottom:7px solid transparent;
+transform:rotate(180deg)
+}
+
+html[dir="ltr"] .force:after{
+left:auto;
+right:0;
+transform:rotate(0deg);
+}
+
+.section{
+margin-top:70px
+}
+
+.sectionHead{
+margin-bottom:24px
+}
+
+.eyebrow{
+color:#a78bfa;
+font-size:13px;
+font-weight:700
+}
+
+.section h2{
+font-size:31px;
+margin:5px 0
+}
+
+.sectionHead p{
+color:var(--muted);
+line-height:1.9
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px
+}
+
+.card{
+background:linear-gradient(145deg,#17121f,#120f18);
+border:1px solid var(--line);
+border-radius:19px;
+padding:23px;
+transition:.25s
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:#60448c
+}
+
+.num{
+width:40px;
+height:40px;
+border-radius:12px;
+background:#27183c;
+color:#c4a7ff;
+display:grid;
+place-items:center;
+font-weight:800
+}
+
+.card h3{
+margin:18px 0 8px
+}
+
+.card p{
+color:#aaa1b7;
+line-height:1.8;
+margin:0
+}
+
+.lab{
+display:none
+}
+
+.lab.active{
+display:block
+}
+
+.labTop{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:20px;
+margin-bottom:20px
+}
+
+.labTop h2{
+margin:3px 0
+}
+
+.labTop p{
+color:var(--muted);
+margin:0
+}
+
+.workspace{
+display:grid;
+grid-template-columns:330px 1fr;
+gap:16px
+}
+
+.panel,.canvasBox{
+background:#13101b;
+border:1px solid var(--line);
+border-radius:20px
+}
+
+.panel{
+padding:20px
+}
+
+.panel h3{
+margin-top:0
+}
+
+.field{
+margin:14px 0
+}
+
+.field label{
+display:block;
+color:#cfc6d8;
+font-size:13px;
+margin-bottom:7px
+}
+
+.field input,
+.field select{
+width:100%;
+padding:11px;
+border-radius:10px;
+border:1px solid #342a47;
+background:#0d0a13;
+color:white;
+font-family:inherit;
+outline:none
+}
+
+.field input:focus,
+.field select:focus{
+border-color:#8b5cf6
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
+}
+
+.calc,
+.addBtn{
+width:100%;
+border:0;
+border-radius:11px;
+padding:12px;
+background:#7c3aed;
+color:white;
+font-family:inherit;
+font-weight:700;
+cursor:pointer;
+margin-top:5px
+}
+
+.addBtn{
+background:#241734;
+border:1px solid #49366a
+}
+
+.result{
+margin-top:15px;
+background:#1b1428;
+border:1px solid #3b2a55;
+border-radius:13px;
+padding:14px
+}
+
+.result strong{
+color:#c4a7ff
+}
+
+.formula{
+font-family:Georgia,serif;
+font-size:24px;
+text-align:center;
+padding:13px;
+color:#ddd
+}
+
+.canvasBox{
+min-height:510px;
+position:relative;
+overflow:hidden;
+padding:12px
+}
+
+.draw{
+width:100%;
+height:100%;
+min-height:480px;
+display:block;
+touch-action:none
+}
+
+.hint{
+position:absolute;
+bottom:14px;
+right:18px;
+color:#8f849e;
+font-size:12px;
+pointer-events:none
+}
+
+html[dir="ltr"] .hint{
+right:auto;
+left:18px;
+}
+
+svg text{
+font-family:'Cairo', 'Inter', Arial, sans-serif
+}
+
+.small{
+font-size:12px;
+fill:#aaa1bd
+}
+
+.white{
+fill:#eee
+}
+
+.dragTarget{
+cursor:grab
+}
+
+.dragTarget:active{
+cursor:grabbing
+}
+
+.valueBox{
+fill:#171221;
+stroke:#60448c;
+stroke-width:1
+}
+
+.valueText{
+fill:#eee;
+font-size:13px;
+font-weight:700
+}
+
+.angleTag{
+fill:#c4a7ff;
+font-size:12px;
+font-weight:700
+}
+
+footer{
+border-top:1px solid var(--line);
+padding:25px;
+text-align:center;
+color:#766d80;
+font-size:12px
+}
+
+.drawer{
+position:fixed;
+inset:0;
+z-index:50;
+display:none;
+background:#0009
+}
+
+.drawer.open{
+display:block
+}
+
+.side{
+position:absolute;
+right:0;
+top:0;
+height:100%;
+width:min(440px,92vw);
+background:#110d18;
+border-left:1px solid #39294d;
+padding:25px;
+overflow:auto;
+box-shadow:-20px 0 70px #0008
+}
+
+html[dir="ltr"] .side{
+right:auto;
+left:0;
+border-left:none;
+border-right:1px solid #39294d;
+box-shadow:20px 0 70px #0008;
+}
+
+.close{
+float:left;
+background:#211832;
+color:white;
+border:1px solid #46345f;
+border-radius:9px;
+padding:7px 11px;
+cursor:pointer
+}
+
+html[dir="ltr"] .close{
+float:right;
+}
+
+.side h2{
+margin-top:5px
+}
+
+.side p,
+.side li{
+color:#aaa1b7;
+line-height:1.9
+}
+
+.unit{
+border:1px solid #302440;
+background:#17121f;
+border-radius:13px;
+padding:12px;
+margin:9px 0
+}
+
+.unit b{
+color:#d5c0fa
+}
+
+.unit span{
+color:#8f849e;
+font-size:12px;
+display:block;
+margin-top:3px
+}
+
+@media(max-width:850px){
+
+.hero{
+grid-template-columns:1fr
+}
+
+.cards{
+grid-template-columns:1fr
+}
+
+.workspace{
+grid-template-columns:1fr
+}
+
+.nav{
+align-items:flex-start
+}
+
+.visual{
+height:300px
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+
+<div class="logo">
+<div class="logoMark">Σ</div>
+<span data-i18n="logoTitle">مخبر الستاتيك</span>
+</div>
+
+<nav>
+<button class="navbtn active" data-target="home" data-i18n="navHome">الرئيسية</button>
+<button class="navbtn" data-target="lab1" data-i18n="navLab1">مختبر القوى</button>
+<button class="navbtn" data-target="lab2" data-i18n="navLab2">مختبر العزم</button>
+<button class="navbtn" data-target="lab3" data-i18n="navLab3">مختبر الإجهاد</button>
+</nav>
+
+<div style="display:flex; gap:8px;">
+<button class="langBtn" onclick="toggleLanguage()">🌐 <span id="langText">EN</span></button>
+<button class="guideBtn" onclick="openGuide()" data-i18n="guideBtn">📖 الدليل</button>
+</div>
+
+</div>
+</header>
+
+
+<main>
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section id="home" class="page">
+
+<div class="hero">
+
+<div>
+
+<span class="badge" data-i18n="heroBadge">⚙️ تعلّم • جرّب • افهم</span>
+
+<h1>
+<span data-i18n="heroTitle1">الهندسة تصبح أوضح</span><br>
+<span class="grad" data-i18n="heroTitle2">عندما تراها أمامك.</span>
+</h1>
+
+<p class="lead" data-i18n="heroLead">
+مخبر الستاتيك هو مساحة تفاعلية عربية تساعدك على فهم القوى والعزوم والإجهاد من خلال التجربة والرسم والحساب، بدل حفظ القوانين فقط.
+</p>
+
+<div class="heroBtns">
+
+<button class="primary" onclick="showPage('lab1')" data-i18n="btnStartLab">
+ابدأ المختبر ←
+</button>
+
+<button class="secondary" onclick="openGuide()" data-i18n="btnUnderstandBasics">
+افهم الأساسيات
+</button>
+
+</div>
+
+</div>
+
+
+<div class="visual">
+
+<div class="grid"></div>
+<div class="axisX"></div>
+<div class="axisY"></div>
+<div class="force"></div>
+<div class="arrow">↗</div>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<div class="sectionHead">
+
+<span class="eyebrow" data-i18n="eyebrowBefore">قبل أن تبدأ</span>
+
+<h2 data-i18n="whatIsStatics">ما هي الاستاتيكا؟</h2>
+
+<p data-i18n="staticsDesc">
+الاستاتيكا فرع من الميكانيكا يدرس الأجسام والقوى المؤثرة عليها عندما تكون في حالة توازن. هنا ستتعلم الفكرة بصريًا ثم تختبرها بنفسك.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="num">01</div>
+<h3 data-i18n="card1Title">القوى والمركبات</h3>
+<p data-i18n="card1Desc">
+أضف عدة قوى، حرّك الأسهم بحرية، وشاهد المركبات والقوة المحصلة مباشرة.
+</p>
+</div>
+
+<div class="card">
+<div class="num">02</div>
+<h3 data-i18n="card2Title">العزم</h3>
+<p data-i18n="card2Desc">
+غيّر القوة والمسافة واتجاهها من الرسم وشاهد كيف تتغير قيمة العزم مباشرة.
+</p>
+</div>
+
+<div class="card">
+<div class="num">03</div>
+<h3 data-i18n="card3Title">الإجهاد</h3>
+<p data-i18n="card3Desc">
+غيّر القوة ومساحة المقطع من الرسم وتعرّف على الإجهاد المباشر وإجهاد القص بطريقة مبسطة.
+</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- =========================
+     LAB 1
+========================= -->
+
+<section id="lab1" class="page lab">
+
+<div class="labTop">
+
+<div>
+
+<span class="eyebrow" data-i18n="lab1Eyebrow">المختبر الأول</span>
+
+<h2 data-i18n="lab1Title">تحليل عدة قوى ومحصلة القوى</h2>
+
+<p data-i18n="lab1Desc">
+أضف أي عدد من القوى واسحب رؤوس الأسهم لتغيير الاتجاه والمقدار. الزاوية تظهر مباشرة على الرسم.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="workspace">
+
+<div class="panel">
+
+<h3 data-i18n="forcesHeader">القوى</h3>
+
+<button class="addBtn" type="button" onclick="addForce()" data-i18n="btnAddForce">
+＋ إضافة قوة
+</button>
+
+<div id="forceList"></div>
+
+<div class="result" id="r1">
+أضف قوة أو حرّك الأسهم لرؤية المحصلة.
+</div>
+
+<div class="formula">
+Rₓ = ΣFₓ<br>
+Rᵧ = ΣFᵧ<br>
+|R| = √(Rₓ² + Rᵧ²)
+</div>
+
+</div>
+
+
+<div class="canvasBox">
+
+<svg class="draw" id="svg1" viewBox="0 0 800 500"></svg>
+
+<div class="hint" data-i18n="lab1Hint">
+اسحب رأس أي سهم لتغيير اتجاهه ومقداره. الرقم على السهم قابل للتعديل مباشرة.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     LAB 2
+========================= -->
+
+<section id="lab2" class="page lab">
+
+<div class="labTop">
+
+<div>
+
+<span class="eyebrow" data-i18n="lab2Eyebrow">المختبر الثاني</span>
+
+<h2 data-i18n="lab2Title">العزم حول نقطة</h2>
+
+<p data-i18n="lab2Desc">
+غيّر القوة والمسافة واتجاه القوة من الرسم نفسه، وستتحدث النتيجة فورًا.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="workspace">
+
+<div class="panel">
+
+<h3 data-i18n="bodyData">بيانات الجسم</h3>
+
+<div class="field">
+
+<label data-i18n="lblLength">طول المستطيل (m)</label>
+
+<input
+id="L2"
+type="number"
+value="4"
+min="0.1"
+step="0.1"
+>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="lblWidth">عرض المستطيل (m)</label>
+
+<input
+id="W2"
+type="number"
+value="2"
+min="0.1"
+step="0.1"
+>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="lblForce">القوة (N)</label>
+
+<input
+id="F2"
+type="number"
+value="50"
+min="0"
+step="1"
+>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="lblDistance">المسافة (m)</label>
+
+<input
+id="d2"
+type="number"
+value="2"
+min="0"
+step="0.1"
+>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="lblMomentDir">اتجاه العزم</label>
+
+<select id="s2">
+
+<option value="1" data-i18n="optCCW">
+عكس عقارب الساعة
+</option>
+
+<option value="-1" data-i18n="optCW">
+مع عقارب الساعة
+</option>
+
+</select>
+
+</div>
+
+
+<button class="calc" onclick="calc2()" data-i18n="btnUpdateDraw">
+تحديث الرسم
+</button>
+
+
+<div class="result" id="r2">
+العزم سيظهر هنا.
+</div>
+
+
+<div class="formula">
+M = F × d
+</div>
+
+</div>
+
+
+<div class="canvasBox">
+
+<svg class="draw" id="svg2" viewBox="0 0 800 500"></svg>
+
+<div class="hint" data-i18n="lab2Hint">
+اسحب رأس السهم لتغيير القوة واتجاهها، واسحب نقطة القوة لتغيير المسافة. الرقم على الرسم قابل للتعديل.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     LAB 3
+========================= -->
+
+<section id="lab3" class="page lab">
+
+<div class="labTop">
+
+<div>
+
+<span class="eyebrow" data-i18n="lab3Eyebrow">المختبر الثالث</span>
+
+<h2 data-i18n="lab3Title">الإجهاد</h2>
+
+<p data-i18n="lab3Desc">
+غيّر القوة ومساحة المقطع مباشرة من الرسم أو من القيم الموجودة فيه.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="workspace">
+
+<div class="panel">
+
+<h3 data-i18n="sectionData">بيانات المقطع</h3>
+
+
+<div class="field">
+
+<label data-i18n="lblStressType">نوع الإجهاد</label>
+
+<select id="type3" onchange="draw3()">
+
+<option value="normal" data-i18n="optNormalStress">
+إجهاد مباشر
+</option>
+
+<option value="shear" data-i18n="optShearStress">
+إجهاد قص
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="lblForce">القوة (N)</label>
+
+<input
+id="F3"
+type="number"
+value="1000"
+min="0"
+step="10"
+>
+
+</div>
+
+
+<div class="field">
+
+<label data-i18n="lblArea">المساحة (mm²)</label>
+
+<input
+id="A3"
+type="number"
+value="500"
+min="0.01"
+step="10"
+>
+
+</div>
+
+
+<button class="calc" onclick="calc3()" data-i18n="btnUpdateDraw">
+تحديث الرسم
+</button>
+
+
+<div class="result" id="r3">
+الإجهاد سيظهر هنا.
+</div>
+
+
+<div class="formula">
+σ = F / A<br>
+τ = F / A
+</div>
+
+</div>
+
+
+<div class="canvasBox">
+
+<svg class="draw" id="svg3" viewBox="0 0 800 500"></svg>
+
+<div class="hint" data-i18n="lab3Hint">
+الأرقام على الرسم قابلة للتعديل، ويمكن سحب الأسهم لتغيير القوة.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     GUIDE
+========================= -->
+
+<div
+class="drawer"
+id="drawer"
+onclick="if(event.target===this)closeGuide()"
+>
+
+<aside class="side">
+
+<button class="close" onclick="closeGuide()" data-i18n="btnClose">
+إغلاق
+</button>
+
+<h2 data-i18n="guideTitle">📖 الدليل المبسط</h2>
+
+<p data-i18n="guideDesc">
+هذا الدليل يساعدك على فهم الكلمات والرموز قبل استخدامها في المختبرات.
+</p>
+
+<h3 data-i18n="whatIsStatics">ما هي الاستاتيكا؟</h3>
+
+<p data-i18n="guideStaticsText">
+هي دراسة القوى والعزوم المؤثرة على الأجسام عندما تكون في حالة توازن. في أبسط الحالات يعني التوازن أن مجموع القوى والعزوم يساوي صفرًا.
+</p>
+
+<h3 data-i18n="guideUnitsTitle">الوحدات</h3>
+
+<div class="unit">
+<b>N — Newton</b>
+<span data-i18n="unitN">وحدة قياس القوة.</span>
+</div>
+
+<div class="unit">
+<b>kN — Kilonewton</b>
+<span data-i18n="unitKN">1 kN = 1000 N، وتستخدم كثيرًا في المسائل الهندسية.</span>
+</div>
+
+<div class="unit">
+<b>m — Meter</b>
+<span data-i18n="unitM">وحدة لقياس الطول والمسافة.</span>
+</div>
+
+<div class="unit">
+<b>mm — Millimeter</b>
+<span data-i18n="unitMM">1 m = 1000 mm.</span>
+</div>
+
+<div class="unit">
+<b>N·m — Newton Meter</b>
+<span data-i18n="unitNM">وحدة شائعة لقياس العزم.</span>
+</div>
+
+<div class="unit">
+<b>Pa — Pascal</b>
+<span data-i18n="unitPa">وحدة قياس الإجهاد، وتساوي نيوتن لكل متر مربع.</span>
+</div>
+
+<h3 data-i18n="guideTermsTitle">مصطلحات مهمة</h3>
+
+<ul>
+
+<li>
+<b data-i18n="termForce">القوة:</b>
+<span data-i18n="termForceDesc">دفع أو سحب يؤثر على جسم.</span>
+</li>
+
+<li>
+<b data-i18n="termComponents">المركبات:</b>
+<span data-i18n="termComponentsDesc">أجزاء القوة على محاور مختلفة، مثل X وY.</span>
+</li>
+
+<li>
+<b data-i18n="termMoment">العزم:</b>
+<span data-i18n="termMomentDesc">قدرة القوة على إحداث دوران حول نقطة أو محور.</span>
+</li>
+
+<li>
+<b data-i18n="termStress">الإجهاد:</b>
+<span data-i18n="termStressDesc">مقدار القوة المؤثرة على وحدة المساحة.</span>
+</li>
+
+</ul>
+
+<h3 data-i18n="guideAngleRuleTitle">قاعدة الزاوية</h3>
+
+<p data-i18n="guideAngleRuleDesc">
+إذا كانت الزاوية مقاسة من محور X، فإن المركبة الأفقية تستخدم cos، والرأسية تستخدم sin. إذا تغيّر مرجع الزاوية، تتغير العلاقة وفقًا للمثلث.
+</p>
+
+</aside>
+
+</div>
+
+
+<footer>
+<span data-i18n="footerText">مخبر الستاتيك — مشروع تعليمي تفاعلي باللغة العربية</span>
+</footer>
+
+
+<script>
+
+/* ======================================
+   LANGUAGE / I18N SYSTEM
+====================================== */
+
+let currentLang = 'ar';
+
+const translations = {
+  ar: {
+    docTitle: "مخبر الستاتيك — مختبر هندسي تفاعلي",
+    logoTitle: "مخبر الستاتيك",
+    navHome: "الرئيسية",
+    navLab1: "مختبر القوى",
+    navLab2: "مختبر العزم",
+    navLab3: "مختبر الإجهاد",
+    guideBtn: "📖 الدليل",
+    heroBadge: "⚙️ تعلّم • جرّب • افهم",
+    heroTitle1: "الهندسة تصبح أوضح",
+    heroTitle2: "عندما تراها أمامك.",
+    heroLead: "مخبر الستاتيك هو مساحة تفاعلية تساعدك على فهم القوى والعزوم والإجهاد من خلال التجربة والرسم والحساب، بدل حفظ القوانين فقط.",
+    btnStartLab: "ابدأ المختبر ←",
+    btnUnderstandBasics: "افهم الأساسيات",
+    eyebrowBefore: "قبل أن تبدأ",
+    whatIsStatics: "ما هي الاستاتيكا؟",
+    staticsDesc: "الاستاتيكا فرع من الميكانيكا يدرس الأجسام والقوى المؤثرة عليها عندما تكون في حالة توازن. هنا ستتعلم الفكرة بصريًا ثم تختبرها بنفسك.",
+    card1Title: "القوى والمركبات",
+    card1Desc: "أضف عدة قوى، حرّك الأسهم بحرية، وشاهد المركبات والقوة المحصلة مباشرة.",
+    card2Title: "العزم",
+    card2Desc: "غيّر القوة والمسافة واتجاهها من الرسم وشاهد كيف تتغير قيمة العزم مباشرة.",
+    card3Title: "الإجهاد",
+    card3Desc: "غيّر القوة ومساحة المقطع من الرسم وتعرّف على الإجهاد المباشر وإجهاد القص بطريقة مبسطة.",
+    lab1Eyebrow: "المختبر الأول",
+    lab1Title: "تحليل عدة قوى ومحصلة القوى",
+    lab1Desc: "أضف أي عدد من القوى واسحب رؤوس الأسهم لتغيير الاتجاه والمقدار. الزاوية تظهر مباشرة على الرسم.",
+    forcesHeader: "القوى",
+    btnAddForce: "＋ إضافة قوة",
+    lab1ResultDefault: "أضف قوة أو حرّك الأسهم لرؤية المحصلة.",
+    lab1Hint: "اسحب رأس أي سهم لتغيير اتجاهه ومقداره. الرقم على السهم قابل للتعديل مباشرة.",
+    lab2Eyebrow: "المختبر الثاني",
+    lab2Title: "العزم حول نقطة",
+    lab2Desc: "غيّر القوة والمسافة واتجاه القوة من الرسم نفسه، وستتحدث النتيجة فورًا.",
+    bodyData: "بيانات الجسم",
+    lblLength: "طول المستطيل (m)",
+    lblWidth: "عرض المستطيل (m)",
+    lblForce: "القوة (N)",
+    lblDistance: "المسافة (m)",
+    lblMomentDir: "اتجاه العزم",
+    optCCW: "عكس عقارب الساعة",
+    optCW: "مع عقارب الساعة",
+    btnUpdateDraw: "تحديث الرسم",
+    lab2ResultDefault: "العزم سيظهر هنا.",
+    lab2Hint: "اسحب رأس السهم لتغيير القوة واتجاهها، واسحب نقطة القوة لتغيير المسافة. الرقم على الرسم قابل للتعديل.",
+    lab3Eyebrow: "المختبر الثالث",
+    lab3Title: "الإجهاد",
+    lab3Desc: "غيّر القوة ومساحة المقطع مباشرة من الرسم أو من القيم الموجودة فيه.",
+    sectionData: "بيانات المقطع",
+    lblStressType: "نوع الإجهاد",
+    optNormalStress: "إجهاد مباشر",
+    optShearStress: "إجهاد قص",
+    lblArea: "المساحة (mm²)",
+    lab3ResultDefault: "الإجهاد سيظهر هنا.",
+    lab3Hint: "الأرقام على الرسم قابلة للتعديل، ويمكن سحب الأسهم لتغيير القوة.",
+    btnClose: "إغلاق",
+    guideTitle: "📖 الدليل المبسط",
+    guideDesc: "هذا الدليل يساعدك على فهم الكلمات والرموز قبل استخدامها في المختبرات.",
+    guideStaticsText: "هي دراسة القوى والعزوم المؤثرة على الأجسام عندما تكون في حالة توازن. في أبسط الحالات يعني التوازن أن مجموع القوى والعزوم يساوي صفرًا.",
+    guideUnitsTitle: "الوحدات",
+    unitN: "وحدة قياس القوة.",
+    unitKN: "1 kN = 1000 N، وتستخدم كثيرًا في المسائل الهندسية.",
+    unitM: "وحدة لقياس الطول والمسافة.",
+    unitMM: "1 m = 1000 mm.",
+    unitNM: "وحدة شائعة لقياس العزم.",
+    unitPa: "وحدة قياس الإجهاد، وتساوي نيوتن لكل متر مربع.",
+    guideTermsTitle: "مصطلحات مهمة",
+    termForce: "القوة:",
+    termForceDesc: "دفع أو سحب يؤثر على جسم.",
+    termComponents: "المركبات:",
+    termComponentsDesc: "أجزاء القوة على محاور مختلفة، مثل X وY.",
+    termMoment: "العزم:",
+    termMomentDesc: "قدرة القوة على إحداث دوران حول نقطة أو محور.",
+    termStress: "الإجهاد:",
+    termStressDesc: "مقدار القوة المؤثرة على وحدة المساحة.",
+    guideAngleRuleTitle: "قاعدة الزاوية",
+    guideAngleRuleDesc: "إذا كانت الزاوية مقاسة من محور X، فإن المركبة الأفقية تستخدم cos، والرأسية تستخدم sin. إذا تغيّر مرجع الزاوية، تتغير العلاقة وفقًا للمثلث.",
+    footerText: "مخبر الستاتيك — مشروع تعليمي تفاعلي",
+    
+    // Dynamic JS Translations
+    forceLabel: "القوة",
+    deleteBtn: "حذف",
+    resultantLabel: "المحصلة:",
+    resultantAngle: "زاوية المحصلة =",
+    ccwText: "عكس عقارب الساعة ↺",
+    cwText: "مع عقارب الساعة ↻",
+    pivotPoint: "نقطة الدوران",
+    distanceLabel: "المسافة",
+    normalStressText: "الإجهاد المباشر",
+    shearStressText: "إجهاد القص",
+    forceValueAttr: "مقدار القوة",
+    forceAngleAttr: "اتجاه القوة"
+  },
+  en: {
+    docTitle: "Statics Lab — Interactive Engineering Lab",
+    logoTitle: "Statics Lab",
+    navHome: "Home",
+    navLab1: "Forces Lab",
+    navLab2: "Moment Lab",
+    navLab3: "Stress Lab",
+    guideBtn: "📖 Guide",
+    heroBadge: "⚙️ Learn • Experiment • Understand",
+    heroTitle1: "Engineering is clearer",
+    heroTitle2: "when you see it live.",
+    heroLead: "Statics Lab is an interactive environment that helps you understand forces, moments, and stress through experimentation, visualization, and calculation, rather than memorizing formulas.",
+    btnStartLab: "Start Lab →",
+    btnUnderstandBasics: "Understand Basics",
+    eyebrowBefore: "Before You Start",
+    whatIsStatics: "What is Statics?",
+    staticsDesc: "Statics is a branch of mechanics that studies bodies and forces acting on them in equilibrium. Here you'll learn the concepts visually and test them yourself.",
+    card1Title: "Forces & Components",
+    card1Desc: "Add multiple forces, drag arrows freely, and view components and resultant force instantly.",
+    card2Title: "Moment",
+    card2Desc: "Change force, distance, and direction on canvas and see moment value update live.",
+    card3Title: "Stress",
+    card3Desc: "Modify force and cross-sectional area directly on canvas to explore normal and shear stress.",
+    lab1Eyebrow: "Lab One",
+    lab1Title: "Multiple Forces Analysis & Resultant",
+    lab1Desc: "Add forces and drag arrowheads to modify direction and magnitude. Angle updates directly on diagram.",
+    forcesHeader: "Forces",
+    btnAddForce: "＋ Add Force",
+    lab1ResultDefault: "Add a force or drag arrows to view resultant.",
+    lab1Hint: "Drag arrowhead to change direction and value. Number on arrow is directly editable.",
+    lab2Eyebrow: "Lab Two",
+    lab2Title: "Moment About a Point",
+    lab2Desc: "Change force, distance, and direction from diagram, results update immediately.",
+    bodyData: "Body Data",
+    lblLength: "Rectangle Length (m)",
+    lblWidth: "Rectangle Width (m)",
+    lblForce: "Force (N)",
+    lblDistance: "Distance (m)",
+    lblMomentDir: "Moment Direction",
+    optCCW: "Counter-Clockwise",
+    optCW: "Clockwise",
+    btnUpdateDraw: "Update Diagram",
+    lab2ResultDefault: "Moment result will appear here.",
+    lab2Hint: "Drag arrowhead to change force and direction, drag point to change distance. Values are editable.",
+    lab3Eyebrow: "Lab Three",
+    lab3Title: "Stress Analysis",
+    lab3Desc: "Change force and area directly from diagram or panel inputs.",
+    sectionData: "Section Data",
+    lblStressType: "Stress Type",
+    optNormalStress: "Normal Stress",
+    optShearStress: "Shear Stress",
+    lblArea: "Area (mm²)",
+    lab3ResultDefault: "Stress result will appear here.",
+    lab3Hint: "Numbers on canvas are editable, and arrows can be dragged to change force.",
+    btnClose: "Close",
+    guideTitle: "📖 Simplified Guide",
+    guideDesc: "This guide helps you understand terms and symbols before using the labs.",
+    guideStaticsText: "It is the study of forces and moments on bodies in equilibrium. In simple terms, equilibrium means sum of forces and moments equals zero.",
+    guideUnitsTitle: "Units",
+    unitN: "Unit of force measurement.",
+    unitKN: "1 kN = 1000 N, frequently used in engineering problems.",
+    unitM: "Unit of length and distance.",
+    unitMM: "1 m = 1000 mm.",
+    unitNM: "Common unit for moment.",
+    unitPa: "Unit of stress, equal to N/m².",
+    guideTermsTitle: "Key Terms",
+    termForce: "Force:",
+    termForceDesc: "A push or pull acting on a body.",
+    termComponents: "Components:",
+    termComponentsDesc: "Parts of force along different axes, such as X and Y.",
+    termMoment: "Moment:",
+    termMomentDesc: "Capacity of a force to cause rotation around a point or axis.",
+    termStress: "Stress:",
+    termStressDesc: "Amount of force applied per unit area.",
+    guideAngleRuleTitle: "Angle Rule",
+    guideAngleRuleDesc: "If angle is measured from X-axis, horizontal component uses cos, and vertical uses sin. If reference changes, relations switch accordingly.",
+    footerText: "Statics Lab — Interactive Engineering Project",
+    
+    // Dynamic JS Translations
+    forceLabel: "Force",
+    deleteBtn: "Delete",
+    resultantLabel: "Resultant:",
+    resultantAngle: "Resultant Angle =",
+    ccwText: "Counter-Clockwise ↺",
+    cwText: "Clockwise ↻",
+    pivotPoint: "Pivot Point",
+    distanceLabel: "Distance",
+    normalStressText: "Normal Stress",
+    shearStressText: "Shear Stress",
+    forceValueAttr: "Force Magnitude",
+    forceAngleAttr: "Force Direction"
+  }
+};
+
+function toggleLanguage(){
+  currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+  document.getElementById('langText').innerText = (currentLang === 'ar') ? 'EN' : 'AR';
+  
+  applyTranslations();
+  renderForceList();
+  draw1();
+  calc2();
+  calc3();
+}
+
+function applyTranslations(){
+  const t = translations[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if(t[key]){
+      if(el.tagName === 'TITLE'){
+        document.title = t[key];
+      } else {
+        el.innerText = t[key];
+      }
+    }
+  });
+}
+
+
+/* ======================================
+   GENERAL NAVIGATION
+====================================== */
+
+const pages=document.querySelectorAll('.page');
+const navs=document.querySelectorAll('.navbtn');
+
+function showPage(id){
+
+pages.forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+navs.forEach(n=>{
+n.classList.toggle(
+'active',
+n.dataset.target===id
+);
+});
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+if(id==='lab1')draw1();
+if(id==='lab2')draw2();
+if(id==='lab3')draw3();
+
+}
+
+navs.forEach(n=>{
+n.onclick=()=>{
+showPage(n.dataset.target);
+};
+});
+
+
+function openGuide(){
+document.getElementById('drawer').classList.add('open');
+}
+
+function closeGuide(){
+document.getElementById('drawer').classList.remove('open');
+}
+
+
+/* ======================================
+   LAB 1
+   MULTIPLE FORCES
+====================================== */
+
+let forces=[
+{
+id:1,
+value:100,
+angle:30
+},
+{
+id:2,
+value:50,
+angle:210
+}
+];
+
+let nextForceId=3;
+let dragForceId=null;
+
+
+function addForce(){
+
+const angles=[
+25,
+-25,
+55,
+-55,
+90,
+135,
+180,
+225,
+270,
+315
+];
+
+const angle=
+angles[(forces.length-1)%angles.length];
+
+forces.push({
+id:nextForceId++,
+value:50,
+angle:angle
+});
+
+renderForceList();
+draw1();
+
+}
+
+
+function removeForce(id){
+
+if(forces.length<=1){
+return;
+}
+
+forces=forces.filter(
+f=>f.id!==id
+);
+
+renderForceList();
+draw1();
+
+}
+
+
+function renderForceList(){
+
+const box=
+document.getElementById('forceList');
+
+const t = translations[currentLang];
+
+box.innerHTML=
+forces.map((f,i)=>`
+
+<div
+class="field"
+style="border-top:1px solid #2b2340;padding-top:12px"
+>
+
+<label>
+${t.forceLabel} ${i+1}
+</label>
+
+<div class="row">
+
+<input
+type="number"
+min="0"
+step="1"
+value="${f.value}"
+aria-label="${t.forceValueAttr} ${i+1}"
+oninput="setForceValue(${f.id},this.value)"
+>
+
+<input
+type="number"
+step="0.1"
+value="${f.angle}"
+aria-label="${t.forceAngleAttr} ${i+1}"
+oninput="setForceAngle(${f.id},this.value)"
+>
+
+<button
+type="button"
+class="secondary"
+onclick="removeForce(${f.id})"
+style="padding:8px"
+>
+${t.deleteBtn}
+</button>
+
+</div>
+
+</div>
+
+`).join('');
+
+}
+
+
+function setForceValue(id,val){
+
+const f=
+forces.find(x=>x.id===id);
+
+if(!f)return;
+
+f.value=
+Math.max(
+0,
+Number(val)||0
+);
+
+draw1();
+
+}
+
+
+function setForceAngle(id,val){
+
+const f=
+forces.find(x=>x.id===id);
+
+if(!f)return;
+
+const number=Number(val);
+
+if(!Number.isFinite(number)){
+return;
+}
+
+f.angle=number;
+
+draw1();
+
+}
+
+
+function pointFromAngle(cx,cy,len,deg){
+
+const r=
+deg*Math.PI/180;
+
+return{
+x:cx+Math.cos(r)*len,
+y:cy-Math.sin(r)*len
+};
+
+}
+
+
+function normalizeAngle(a){
+
+a=((a%360)+360)%360;
+
+return a;
+
+}
+
+
+function draw1(){
+
+const svg=
+document.getElementById('svg1');
+
+const t = translations[currentLang];
+
+const ox=400;
+const oy=285;
+
+let sx=0;
+let sy=0;
+
+
+let defs=`
+
+<defs>
+
+<marker
+id="forceArrow"
+markerWidth="10"
+markerHeight="10"
+refX="8"
+refY="3"
+orient="auto"
+>
+
+<path
+d="M0,0 L0,6 L9,3 z"
+fill="#a78bfa"
+/>
+
+</marker>
+
+
+<marker
+id="resultArrow"
+markerWidth="12"
+markerHeight="12"
+refX="10"
+refY="4"
+orient="auto"
+>
+
+<path
+d="M0,0 L0,8 L11,4 z"
+fill="#fff"
+/>
+
+</marker>
+
+</defs>
+`;
+
+
+let out=
+defs+
+
+`
+
+<line
+x1="70"
+y1="${oy}"
+x2="730"
+y2="${oy}"
+stroke="#665a73"
+/>
+
+<line
+x1="${ox}"
+y1="55"
+x2="${ox}"
+y2="455"
+stroke="#665a73"
+/>
+
+<text
+x="710"
+y="${oy-12}"
+class="small"
+>
+X
+</text>
+
+<text
+x="${ox+12}"
+y="70"
+class="small"
+>
+Y
+</text>
+
+<circle
+cx="${ox}"
+cy="${oy}"
+r="7"
+fill="#fff"
+/>
+
+`;
+
+
+forces.forEach((f,i)=>{
+
+const rad=
+f.angle*Math.PI/180;
+
+const fx=
+f.value*Math.cos(rad);
+
+const fy=
+f.value*Math.sin(rad);
+
+sx+=fx;
+sy+=fy;
+
+
+const len=
+Math.max(
+55,
+Math.min(
+260,
+45+f.value*1.35
+)
+);
+
+const p=
+pointFromAngle(
+ox,
+oy,
+len,
+f.angle
+);
+
+
+const labelX=
+ox+(p.x-ox)*.56;
+
+const labelY=
+oy+(p.y-oy)*.56-13;
+
+
+out+=`
+
+<line
+class="dragTarget"
+data-force="${f.id}"
+x1="${ox}"
+y1="${oy}"
+x2="${p.x}"
+y2="${p.y}"
+stroke="#a78bfa"
+stroke-width="5"
+marker-end="url(#forceArrow)"
+/>
+
+
+<circle
+class="dragTarget"
+data-force="${f.id}"
+cx="${p.x}"
+cy="${p.y}"
+r="10"
+fill="#c4a7ff"
+opacity=".18"
+/>
+
+
+<text
+x="${p.x+12}"
+y="${p.y-12}"
+class="angleTag"
+>
+${normalizeAngle(f.angle).toFixed(1)}°
+</text>
+
+
+<rect
+class="valueBox"
+x="${labelX-38}"
+y="${labelY-19}"
+width="76"
+height="28"
+rx="8"
+/>
+
+
+<foreignObject
+x="${labelX-34}"
+y="${labelY-17}"
+width="68"
+height="25"
+>
+
+<input
+xmlns="http://www.w3.org/1999/xhtml"
+data-force-input="${f.id}"
+value="${f.value}"
+type="number"
+min="0"
+step="1"
+style="
+width:68px;
+height:24px;
+background:#171221;
+color:#eee;
+border:0;
+outline:0;
+text-align:center;
+border-radius:7px;
+font-family:inherit;
+font-size:12px
+"
+/>
+
+</foreignObject>
+
+`;
+
+});
+
+
+const mag=
+Math.hypot(sx,sy);
+
+const ang=
+normalizeAngle(
+Math.atan2(sy,sx)*180/Math.PI
+);
+
+
+if(mag>0.001){
+
+const rlen=
+Math.max(
+55,
+Math.min(
+260,
+45+mag*1.35
+)
+);
+
+const p=
+pointFromAngle(
+ox,
+oy,
+rlen,
+ang
+);
+
+
+out+=`
+
+<line
+x1="${ox}"
+y1="${oy}"
+x2="${p.x}"
+y2="${p.y}"
+stroke="#fff"
+stroke-width="4"
+stroke-dasharray="10 7"
+marker-end="url(#resultArrow)"
+/>
+
+
+<text
+x="${p.x+12}"
+y="${p.y-12}"
+class="white"
+>
+R = ${mag.toFixed(2)} N
+</text>
+
+
+<text
+x="${ox-110}"
+y="${oy+35}"
+class="small"
+>
+${t.resultantLabel} ${ang.toFixed(1)}°
+</text>
+
+`;
+
+}else{
+
+out+=`
+
+<circle
+cx="${ox}"
+cy="${oy}"
+r="17"
+fill="none"
+stroke="#fff"
+stroke-width="3"
+/>
+
+<text
+x="${ox+25}"
+y="${oy-18}"
+class="white"
+>
+R = 0 N
+</text>
+
+`;
+
+}
+
+
+svg.innerHTML=out;
+
+
+document.getElementById('r1').innerHTML=`
+
+Rₓ =
+<strong>
+${sx.toFixed(2)} N
+</strong>
+
+<br>
+
+Rᵧ =
+<strong>
+${sy.toFixed(2)} N
+</strong>
+
+<br>
+
+${t.resultantLabel} =
+<strong>
+${mag.toFixed(2)} N
+</strong>
+
+${mag>0.001?
+
+`
+<br>
+${t.resultantAngle}
+<strong>
+${ang.toFixed(1)}°
+</strong>
+`
+
+:''}
+
+`;
+
+
+svg
+.querySelectorAll('[data-force-input]')
+.forEach(inp=>{
+
+inp.addEventListener(
+'input',
+e=>{
+
+setForceValue(
+Number(
+e.target.dataset.forceInput
+),
+e.target.value
+);
+
+});
+
+});
+
+
+svg
+.querySelectorAll('.dragTarget')
+.forEach(el=>{
+
+el.addEventListener(
+'pointerdown',
+startForceDrag
+);
+
+});
+
+}
+
+
+function startForceDrag(e){
+
+e.preventDefault();
+
+const id=
+Number(
+this.dataset.force ||
+this.dataset.forceInput
+);
+
+if(!id)return;
+
+dragForceId=id;
+
+const svg=
+document.getElementById('svg1');
+
+svg.setPointerCapture?.(
+e.pointerId
+);
+
+svg.addEventListener(
+'pointermove',
+moveForceDrag
+);
+
+svg.addEventListener(
+'pointerup',
+endForceDrag,
+{once:true}
+);
+
+svg.addEventListener(
+'pointercancel',
+endForceDrag,
+{once:true}
+);
+
+}
+
+
+function moveForceDrag(e){
+
+if(!dragForceId)return;
+
+const svg=
+document.getElementById('svg1');
+
+const pt=
+svg.createSVGPoint();
+
+pt.x=e.clientX;
+pt.y=e.clientY;
+
+const p=
+pt.matrixTransform(
+svg.getScreenCTM().inverse()
+);
+
+const ox=400;
+const oy=285;
+
+const dx=
+p.x-ox;
+
+const dy=
+oy-p.y;
+
+const dist=
+Math.hypot(dx,dy);
+
+const f=
+forces.find(
+x=>x.id===dragForceId
+);
+
+if(!f)return;
+
+f.value=
+Math.max(
+0,
+Math.min(
+200,
+dist/1.35
+)
+);
+
+f.angle=
+normalizeAngle(
+Math.atan2(dy,dx)*180/Math.PI
+);
+
+renderForceList();
+draw1();
+
+}
+
+
+function endForceDrag(){
+
+const svg=
+document.getElementById('svg1');
+
+svg.removeEventListener(
+'pointermove',
+moveForceDrag
+);
+
+dragForceId=null;
+
+}
+
+
+renderForceList();
+
+
+/* ======================================
+   LAB 2
+   MOMENT
+====================================== */
+
+let drag2=null;
+
+
+function calc2(){
+
+const t = translations[currentLang];
+
+const F=
+Math.max(
+0,
+Number(
+document.getElementById('F2').value
+)||0
+);
+
+const d=
+Math.max(
+0,
+Number(
+document.getElementById('d2').value
+)||0
+);
+
+const m=
+F*d*
+Number(
+document.getElementById('s2').value
+);
+
+document.getElementById('r2').innerHTML=`
+
+M =
+<strong>
+${m.toFixed(2)} N·m
+</strong>
+
+<br>
+
+${m>=0?
+t.ccwText:
+t.cwText}
+
+`;
+
+draw2();
+
+}
+
+
+function draw2(){
+
+const svg=
+document.getElementById('svg2');
+
+const t = translations[currentLang];
+
+const L=
+Math.max(
+.1,
+Number(
+document.getElementById('L2').value
+)||.1
+);
+
+const W=
+Math.max(
+.1,
+Number(
+document.getElementById('W2').value
+)||.1
+);
+
+const F=
+Math.max(
+0,
+Number(
+document.getElementById('F2').value
+)||0
+);
+
+const d=
+Math.max(
+0,
+Number(
+document.getElementById('d2').value
+)||0
+);
+
+const sign=
+Number(
+document.getElementById('s2').value
+);
+
+
+const x=
+Math.min(
+620,
+170+420*Math.min(d/L,1)
+);
+
+
+const arrowY=
+sign>0 ? 415 : 85;
+
+const arrowY2=
+sign>0 ? 350 : 150;
+
+
+const m=
+F*d*sign;
+
+
+svg.innerHTML=`
+
+<defs>
+
+<marker
+id="a2"
+markerWidth="11"
+markerHeight="11"
+refX="9"
+refY="4"
+orient="auto"
+>
+
+<path
+d="M0,0 L0,8 L10,4 z"
+fill="#a78bfa"
+/>
+
+</marker>
+
+</defs>
+
+
+<rect
+x="150"
+y="175"
+width="500"
+height="170"
+rx="8"
+fill="#1e1828"
+stroke="#8b5cf6"
+stroke-width="3"
+/>
+
+
+<circle
+cx="150"
+cy="345"
+r="9"
+fill="#fff"
+/>
+
+
+<text
+x="130"
+y="380"
+class="small"
+>
+${t.pivotPoint}
+</text>
+
+
+<line
+class="dragTarget"
+data-drag2="distance"
+x1="150"
+y1="385"
+x2="${x}"
+y2="385"
+stroke="#665a73"
+stroke-width="5"
+/>
+
+
+<circle
+class="dragTarget"
+data-drag2="distance"
+cx="${x}"
+cy="385"
+r="11"
+fill="#c4a7ff"
+opacity=".2"
+/>
+
+
+<text
+x="${(150+x)/2-35}"
+y="410"
+class="small"
+>
+${t.distanceLabel}
+</text>
+
+
+<line
+class="dragTarget"
+data-drag2="force"
+x1="${x}"
+y1="${arrowY}"
+x2="${x}"
+y2="${arrowY2}"
+stroke="#a78bfa"
+stroke-width="6"
+marker-end="url(#a2)"
+/>
+
+
+<circle
+class="dragTarget"
+data-drag2="force"
+cx="${x}"
+cy="${arrowY}"
+r="12"
+fill="#c4a7ff"
+opacity=".2"
+/>
+
+
+<rect
+class="valueBox"
+x="${x+18}"
+y="${arrowY-18}"
+width="88"
+height="30"
+rx="8"
+/>
+
+
+<foreignObject
+x="${x+22}"
+y="${arrowY-16}"
+width="80"
+height="27"
+>
+
+<input
+id="svgF2"
+xmlns="http://www.w3.org/1999/xhtml"
+value="${F}"
+type="number"
+min="0"
+step="1"
+style="
+width:80px;
+height:26px;
+background:#171221;
+color:#eee;
+border:0;
+outline:0;
+text-align:center;
+border-radius:7px;
+font-family:inherit;
+font-size:12px
+"
+/>
+
+</foreignObject>
+
+
+<rect
+class="valueBox"
+x="${Math.max(160,Math.min(650,x-40))}"
+y="395"
+width="90"
+height="30"
+rx="8"
+/>
+
+
+<foreignObject
+x="${Math.max(164,Math.min(654,x-36))}"
+y="397"
+width="82"
+height="26"
+>
+
+<input
+id="svgD2"
+xmlns="http://www.w3.org/1999/xhtml"
+value="${d}"
+type="number"
+min="0"
+step="0.1"
+style="
+width:82px;
+height:25px;
+background:#171221;
+color:#eee;
+border:0;
+outline:0;
+text-align:center;
+border-radius:7px;
+font-family:inherit;
+font-size:12px
+"
+/>
+
+</foreignObject>
+
+
+<text
+x="360"
+y="155"
+class="white"
+>
+${L} m
+</text>
+
+
+<text
+x="315"
+y="110"
+class="white"
+>
+M = F × d = ${m.toFixed(2)} N·m
+</text>
+
+`;
+
+
+const fIn=
+document.getElementById('svgF2');
+
+const dIn=
+document.getElementById('svgD2');
+
+
+fIn.oninput=()=>{
+
+document.getElementById('F2').value=
+Math.max(
+0,
+Number(fIn.value)||0
+);
+
+calc2();
+
+};
+
+
+dIn.oninput=()=>{
+
+document.getElementById('d2').value=
+Math.max(
+0,
+Number(dIn.value)||0
+);
+
+calc2();
+
+};
+
+
+svg
+.querySelectorAll('[data-drag2]')
+.forEach(el=>{
+
+el.addEventListener(
+'pointerdown',
+start2Drag
+);
+
+});
+
+}
+
+
+function start2Drag(e){
+
+e.preventDefault();
+
+drag2=
+this.dataset.drag2;
+
+const svg=
+document.getElementById('svg2');
+
+svg.setPointerCapture?.(
+e.pointerId
+);
+
+svg.addEventListener(
+'pointermove',
+move2Drag
+);
+
+svg.addEventListener(
+'pointerup',
+end2Drag,
+{once:true}
+);
+
+svg.addEventListener(
+'pointercancel',
+end2Drag,
+{once:true}
+);
+
+}
+
+
+function move2Drag(e){
+
+const svg=
+document.getElementById('svg2');
+
+const pt=
+svg.createSVGPoint();
+
+pt.x=e.clientX;
+pt.y=e.clientY;
+
+const p=
+pt.matrixTransform(
+svg.getScreenCTM().inverse()
+);
+
+
+if(drag2==='distance'){
+
+const d=
+Math.max(
+0,
+Math.min(
+4,
+(p.x-150)/420*
+Number(
+document.getElementById('L2').value
+)
+)
+);
+
+document.getElementById('d2').value=
+d.toFixed(2);
+
+}else{
+
+const yDist=
+Math.abs(p.y-175);
+
+const F=
+Math.max(
+0,
+Math.min(
+300,
+yDist*2
+)
+);
+
+document.getElementById('F2').value=
+F.toFixed(0);
+
+}
+
+calc2();
+
+}
+
+
+function end2Drag(){
+
+const svg=
+document.getElementById('svg2');
+
+svg.removeEventListener(
+'pointermove',
+move2Drag
+);
+
+drag2=null;
+
+}
+
+
+/* ======================================
+   LAB 3
+   STRESS
+====================================== */
+
+function calc3(){
+
+const t = translations[currentLang];
+
+const F=
+Math.max(
+0,
+Number(
+document.getElementById('F3').value
+)||0
+);
+
+const A=
+Math.max(
+.01,
+Number(
+document.getElementById('A3').value
+)||.01
+);
+
+const v=
+F/A*1e6;
+
+
+document.getElementById('r3').innerHTML=`
+
+${
+document.getElementById('type3').value==='normal'
+?
+t.normalStressText
+:
+t.shearStressText
+}
+
+=
+
+<strong>
+${v.toFixed(2)} Pa
+</strong>
+
+<br>
+
+=
+
+<strong>
+${(F/A).toFixed(2)} N/mm²
+</strong>
+
+`;
+
+draw3();
+
+}
+
+
+let drag3=null;
+
+
+function draw3(){
+
+const svg=
+document.getElementById('svg3');
+
+const t = translations[currentLang];
+
+const shear=
+document.getElementById('type3').value==='shear';
+
+const F=
+Math.max(
+0,
+Number(
+document.getElementById('F3').value
+)||0
+);
+
+const A=
+Math.max(
+.01,
+Number(
+document.getElementById('A3').value
+)||.01
+);
+
+const v=
+F/A;
+
+
+const scale=
+Math.max(
+150,
+Math.min(
+280,
+120+Math.sqrt(A)*7
+)
+);
+
+const x=
+400-scale/2;
+
+const y=
+250-scale/2;
+
+
+svg.innerHTML=`
+
+<defs>
+
+<marker
+id="a3"
+markerWidth="11"
+markerHeight="11"
+refX="9"
+refY="4"
+orient="auto"
+>
+
+<path
+d="M0,0 L0,8 L10,4 z"
+fill="#a78bfa"
+/>
+
+</marker>
+
+</defs>
+
+
+<rect
+x="${x}"
+y="${y}"
+width="${scale}"
+height="${scale}"
+rx="8"
+fill="#1e1828"
+stroke="#8b5cf6"
+stroke-width="3"
+/>
+
+
+${
+shear
+?
+
+`
+
+<line
+class="dragTarget"
+data-drag3="force"
+x1="${x-45}"
+y1="${y+scale*.25}"
+x2="${x-5}"
+y2="${y+scale*.25}"
+stroke="#a78bfa"
+stroke-width="6"
+marker-end="url(#a3)"
+/>
+
+
+<line
+class="dragTarget"
+data-drag3="force"
+x1="${x+scale+45}"
+y1="${y+scale*.75}"
+x2="${x+scale+5}"
+y2="${y+scale*.75}"
+stroke="#a78bfa"
+stroke-width="6"
+marker-end="url(#a3)"
+/>
+
+`
+
+:
+
+`
+
+<line
+class="dragTarget"
+data-drag3="force"
+x1="400"
+y1="${y-55}"
+x2="400"
+y2="${y-5}"
+stroke="#a78bfa"
+stroke-width="6"
+marker-end="url(#a3)"
+/>
+
+
+<line
+class="dragTarget"
+data-drag3="force"
+x1="400"
+y1="${y+scale+55}"
+x2="400"
+y2="${y+scale+5}"
+stroke="#a78bfa"
+stroke-width="6"
+marker-end="url(#a3)"
+/>
+
+`
+
+}
+
+
+<rect
+class="valueBox"
+x="310"
+y="395"
+width="180"
+height="30"
+rx="8"
+/>
+
+
+<foreignObject
+x="315"
+y="397"
+width="80"
+height="26"
+>
+
+<input
+id="svgF3"
+xmlns="http://www.w3.org/1999/xhtml"
+value="${F}"
+type="number"
+min="0"
+step="10"
+style="
+width:78px;
+height:25px;
+background:#171221;
+color:#eee;
+border:0;
+outline:0;
+text-align:center;
+border-radius:7px;
+font-family:inherit;
+font-size:12px
+"
+/>
+
+</foreignObject>
+
+
+<text
+x="398"
+y="418"
+class="small"
+>
+N
+</text>
+
+
+<foreignObject
+x="405"
+y="397"
+width="80"
+height="26"
+>
+
+<input
+id="svgA3"
+xmlns="http://www.w3.org/1999/xhtml"
+value="${A}"
+type="number"
+min="0.01"
+step="10"
+style="
+width:78px;
+height:25px;
+background:#171221;
+color:#eee;
+border:0;
+outline:0;
+text-align:center;
+border-radius:7px;
+font-family:inherit;
+font-size:12px
+"
+/>
+
+</foreignObject>
+
+
+<text
+x="490"
+y="418"
+class="small"
+>
+mm²
+</text>
+
+
+<text
+x="325"
+y="100"
+class="white"
+>
+${
+shear
+?
+t.shearStressText
+:
+t.normalStressText
+}
+</text>
+
+
+<text
+x="325"
+y="125"
+class="small"
+>
+σ أو τ = F / A = ${v.toFixed(2)} N/mm²
+</text>
+
+`;
+
+
+const fIn=
+document.getElementById('svgF3');
+
+const aIn=
+document.getElementById('svgA3');
+
+
+fIn.oninput=()=>{
+
+document.getElementById('F3').value=
+Math.max(
+0,
+Number(fIn.value)||0
+);
+
+calc3();
+
+};
+
+
+aIn.oninput=()=>{
+
+document.getElementById('A3').value=
+Math.max(
+.01,
+Number(aIn.value)||.01
+);
+
+calc3();
+
+};
+
+
+svg
+.querySelectorAll('[data-drag3]')
+.forEach(el=>{
+
+el.addEventListener(
+'pointerdown',
+start3Drag
+);
+
+});
+
+
+calc3TextOnly();
+
+}
+
+
+function calc3TextOnly(){
+
+const t = translations[currentLang];
+
+const F=
+Math.max(
+0,
+Number(
+document.getElementById('F3').value
+)||0
+);
+
+const A=
+Math.max(
+.01,
+Number(
+document.getElementById('A3').value
+)||.01
+);
+
+const v=
+F/A*1e6;
+
+
+document.getElementById('r3').innerHTML=`
+
+${
+document.getElementById('type3').value==='normal'
+?
+t.normalStressText
+:
+t.shearStressText
+}
+
+=
+
+<strong>
+${v.toFixed(2)} Pa
+</strong>
+
+<br>
+
+=
+
+<strong>
+${(F/A).toFixed(2)} N/mm²
+</strong>
+
+`;
+
+}
+
+
+function start3Drag(e){
+
+e.preventDefault();
+
+drag3='force';
+
+const svg=
+document.getElementById('svg3');
+
+svg.setPointerCapture?.(
+e.pointerId
+);
+
+svg.addEventListener(
+'pointermove',
+move3Drag
+);
+
+svg.addEventListener(
+'pointerup',
+end3Drag,
+{once:true}
+);
+
+svg.addEventListener(
+'pointercancel',
+end3Drag,
+{once:true}
+);
+
+}
+
+
+function move3Drag(e){
+
+const svg=
+document.getElementById('svg3');
+
+const pt=
+svg.createSVGPoint();
+
+pt.x=e.clientX;
+pt.y=e.clientY;
+
+const p=
+pt.matrixTransform(
+svg.getScreenCTM().inverse()
+);
+
+const center=250;
+
+const dist=
+Math.abs(
+p.y-center
+);
+
+const F=
+Math.max(
+0,
+Math.min(
+5000,
+dist*12
+)
+);
+
+document.getElementById('F3').value=
+F.toFixed(0);
+
+draw3();
+
+}
+
+
+function end3Drag(){
+
+const svg=
+document.getElementById('svg3');
+
+svg.removeEventListener(
+'pointermove',
+move3Drag
+);
+
+drag3=null;
+
+}
+
+
+/* ======================================
+   SYNCHRONIZATION
+====================================== */
+
+[
+'L2',
+'W2',
+'F2',
+'d2',
+'s2'
+].forEach(id=>{
+
+document
+.getElementById(id)
+.addEventListener(
+'input',
+draw2
+);
+
+});
+
+
+[
+'F3',
+'A3'
+].forEach(id=>{
+
+document
+.getElementById(id)
+.addEventListener(
+'input',
+draw3
+);
+
+});
+
+
+/* ======================================
+   INITIALIZE
+====================================== */
+
+showPage('home');
+
+draw1();
+
+draw2();
+
+draw3();
+
+</script>
+
+</body>
+</html>
